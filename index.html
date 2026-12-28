@@ -6,9 +6,57 @@
 <meta name="theme-color" content="#4a76a8"><meta name="description" content="Old VK — общайся, находи друзей и создавай свою страницу.">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#e9edf2;color:#2c3e50;font:14px Tahoma,Arial,sans-serif}.bar{background:#4a76a8;color:#fff;height:48px}.barin{max-width:1000px;margin:auto;display:flex;align-items:center;height:100%;gap:18px;padding:0 14px}.brand{font-size:22px;font-weight:bold}.search{background:#355f8b;border:0;border-radius:4px;padding:8px;color:#fff;width:220px}.search::placeholder{color:#d7e3ef}.page{max-width:1000px;margin:auto;background:#fff;min-height:calc(100vh - 48px);padding:18px}.auth-wrap{max-width:430px;margin:35px auto;padding:20px;border:1px solid #dce3ea;border-radius:4px}.auth-wrap h2{font-size:18px;font-weight:normal;margin:0 0 14px}.tabs{display:flex;gap:8px;margin-bottom:14px}.tabs button,.btn{border:0;border-radius:3px;padding:10px;background:#e5ebf1;color:#45688e;cursor:pointer;font:inherit}.tabs button.active,.primary{background:#4a76a8;color:white}.field{display:block;margin:12px 0}.field span{display:block;margin-bottom:5px;color:#526f8b}.field input,.field textarea{width:100%;padding:10px;border:1px solid #cbd6e0;border-radius:3px;font:inherit}.field textarea{min-height:75px;resize:vertical}.auth-actions{display:flex;gap:8px;flex-wrap:wrap}.status{margin-top:12px;color:#526f8b;line-height:1.5;overflow-wrap:anywhere}.hidden{display:none!important}.layout{display:grid;grid-template-columns:170px 1fr;gap:18px}.menu a{display:block;color:#52789e;text-decoration:none;padding:8px 6px;border-radius:3px}.menu a:hover,.menu a.active{background:#edf2f7}.mainhead{font-size:18px;border-bottom:1px solid #e3e8ed;padding:5px 0 13px;margin-bottom:15px}.columns{display:grid;grid-template-columns:230px 1fr;gap:18px}.avatar{width:100%;height:230px;object-fit:cover;background:linear-gradient(145deg,#d8e3ee,#f0f3f7);display:grid;place-items:center;color:#8ba4bc;font-size:80px;border:1px solid #d5dfe8}.btn{display:block;text-align:center;width:100%;margin-top:10px}.panel{border:1px solid #dce3ea;margin-bottom:14px;scroll-margin-top:12px}.panel h2{font-size:15px;font-weight:normal;background:#f0f3f6;color:#526f8b;margin:0;padding:9px}.body{padding:12px;line-height:1.9}.muted{color:#8999a8}.friends{display:flex;gap:18px}.friend{text-align:center;color:#52789e}.friend i{display:block;width:48px;height:48px;border-radius:50%;background:#dce6ef;margin:0 auto 5px}.post{background:#fff;border:1px solid #e1e6eb;padding:12px;margin-bottom:12px}.posthead{color:#52789e;margin-bottom:8px}.edit-link{border:0;background:none;color:#52789e;cursor:pointer;font:inherit}.profile-actions{display:flex;gap:8px;flex-wrap:wrap}.profile-actions .btn{width:auto}.no-results{display:none;padding:14px;color:#8999a8}@media(max-width:650px){.page{padding:10px}.layout{display:block}.menu{display:grid;grid-template-columns:1fr 1fr;margin-bottom:12px}.columns{grid-template-columns:1fr}.profilecol{max-width:320px}.search{width:120px}.barin{gap:10px}}
+
+/* Scary-dog prank intro */
+#prankGate{position:fixed;inset:0;z-index:9999;background:radial-gradient(circle at 50% 35%,#29202a 0,#09080d 62%,#000 100%);display:flex;align-items:center;justify-content:center;padding:22px;color:#fff;text-align:center}
+#prankGate .gate-inner{max-width:560px;width:100%}
+#prankGate .gate-kicker{color:#c6a9b5;letter-spacing:4px;font-size:12px;margin-bottom:12px}
+#prankGate h1{font-size:clamp(25px,6vw,42px);margin:0 0 12px;text-shadow:0 3px 18px #a00024}
+#prankGate p{color:#c9c1c8;margin:0 0 20px}
+#prankDog{width:min(78vw,390px);height:auto;display:block;margin:0 auto 18px;filter:drop-shadow(0 0 24px #a90024);animation:dogBreath 2.4s ease-in-out infinite}
+#prankGate .enter-btn{border:1px solid #d65b72;background:#9c1735;color:#fff;border-radius:5px;padding:14px 34px;font:bold 16px Tahoma,Arial;letter-spacing:2px;cursor:pointer;box-shadow:0 0 24px #8f123a88}
+#prankGate .enter-btn:active{transform:scale(.97)}
+#prankGate.jumpscare{background:#050000}
+#prankGate.jumpscare #prankDog{width:min(98vw,680px);filter:drop-shadow(0 0 45px #ff001e);animation:dogLunge .18s steps(2) infinite}
+#prankGate.jumpscare h1{color:#ff253f;font-size:clamp(36px,10vw,76px)}
+#prankGate.jumpscare p,#prankGate.jumpscare .gate-kicker,#prankGate.jumpscare .enter-btn{display:none}
+@keyframes dogBreath{0%,100%{transform:scale(1) translateY(0)}50%{transform:scale(1.025) translateY(4px)}}
+@keyframes dogLunge{0%{transform:scale(1.02) rotate(-1deg)}100%{transform:scale(1.16) rotate(1deg)}}
+
 </style>
 </head>
 <body>
+
+<div id="prankGate" role="dialog" aria-label="Вход на Old VK">
+  <div class="gate-inner">
+    <div class="gate-kicker">OLD VK • НЕ ОБОРАЧИВАЙСЯ</div>
+    <h1 id="gateTitle">Ты готов войти?</h1>
+    <svg id="prankDog" viewBox="0 0 520 430" role="img" aria-label="Жуткая чёрная собака с красными глазами">
+      <defs>
+        <radialGradient id="fur" cx="50%" cy="35%" r="70%"><stop offset="0" stop-color="#51434a"/><stop offset=".48" stop-color="#211b22"/><stop offset="1" stop-color="#050407"/></radialGradient>
+        <linearGradient id="muzzle" x2="0" y2="1"><stop stop-color="#51414a"/><stop offset="1" stop-color="#100b10"/></linearGradient>
+        <filter id="eyeGlow"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <path d="M125 165 Q45 20 24 42 Q15 160 105 232Z" fill="#100d13" stroke="#58444e" stroke-width="8"/>
+      <path d="M395 165 Q475 20 496 42 Q505 160 415 232Z" fill="#100d13" stroke="#58444e" stroke-width="8"/>
+      <path d="M100 180 Q92 65 260 48 Q428 65 420 180 L398 310 Q365 402 260 408 Q155 402 122 310Z" fill="url(#fur)" stroke="#76616a" stroke-width="7"/>
+      <path d="M137 186 Q182 136 228 184 Q190 224 145 214Z" fill="#09070a"/>
+      <path d="M292 184 Q338 136 383 186 L375 214 Q330 224 292 184Z" fill="#09070a"/>
+      <ellipse cx="187" cy="190" rx="22" ry="12" fill="#ff173d" filter="url(#eyeGlow)"/>
+      <ellipse cx="333" cy="190" rx="22" ry="12" fill="#ff173d" filter="url(#eyeGlow)"/>
+      <ellipse cx="187" cy="190" rx="5" ry="11" fill="#fff1e9"/><ellipse cx="333" cy="190" rx="5" ry="11" fill="#fff1e9"/>
+      <path d="M158 246 Q260 210 362 246 Q350 335 260 350 Q170 335 158 246Z" fill="url(#muzzle)"/>
+      <path d="M218 257 Q260 238 302 257 Q297 287 260 289 Q223 287 218 257Z" fill="#080609" stroke="#8a6872" stroke-width="4"/>
+      <path d="M177 277 L208 282 L220 331 L195 316Z M343 277 L312 282 L300 331 L325 316Z" fill="#f3e7df" stroke="#a99aa0" stroke-width="3"/>
+      <path d="M225 310 L240 319 L260 322 L280 319 L295 310 L288 348 Q260 370 232 348Z" fill="#8e263d"/>
+      <path d="M260 322 L260 351" stroke="#e9a1ae" stroke-width="4"/>
+      <path d="M110 150 Q260 8 410 150" fill="none" stroke="#77616a" stroke-width="10" opacity=".35"/>
+    </svg>
+    <p>Нажми, чтобы открыть свою страницу.</p>
+    <button class="enter-btn" id="prankEnter" type="button">ВОЙТИ</button>
+  </div>
+</div>
+
 <header class="bar"><div class="barin"><div class="brand">Old VK</div><input id="siteSearch" class="search" type="search" placeholder="Поиск по людям" aria-label="Поиск по людям"><span id="guestBadge" style="margin-left:auto;font-size:12px;white-space:nowrap">Гостевой вход</span></div></header>
 <div class="page">
 <div id="appScreen" class="layout">
@@ -48,6 +96,37 @@
 </main>
 </div>
 </div>
+<script>
+
+function playDogGroan(){
+  const Ctx=window.AudioContext||window.webkitAudioContext;
+  if(!Ctx)return;
+  const ctx=new Ctx();
+  const master=ctx.createGain();master.gain.value=.0001;master.connect(ctx.destination);
+  master.gain.setTargetAtTime(.32,ctx.currentTime,.04);
+  const osc=ctx.createOscillator(), wobble=ctx.createOscillator(), wobbleGain=ctx.createGain();
+  osc.type='sawtooth';osc.frequency.setValueAtTime(92,ctx.currentTime);osc.frequency.exponentialRampToValueAtTime(38,ctx.currentTime+2.6);
+  wobble.type='sine';wobble.frequency.value=5.2;wobbleGain.gain.value=13;wobble.connect(wobbleGain);wobbleGain.connect(osc.frequency);
+  const filter=ctx.createBiquadFilter();filter.type='lowpass';filter.frequency.value=420;
+  osc.connect(filter);filter.connect(master);osc.start();wobble.start();
+  const noiseBuffer=ctx.createBuffer(1,ctx.sampleRate*2.7,ctx.sampleRate), data=noiseBuffer.getChannelData(0);
+  for(let i=0;i<data.length;i++)data[i]=(Math.random()*2-1)*.22;
+  const noise=ctx.createBufferSource(),ng=ctx.createGain(),nf=ctx.createBiquadFilter();
+  noise.buffer=noiseBuffer;nf.type='bandpass';nf.frequency.value=190;nf.Q.value=.7;ng.gain.value=.45;
+  noise.connect(nf);nf.connect(ng);ng.connect(master);noise.start();
+  master.gain.setTargetAtTime(.0001,ctx.currentTime+2.4,.22);
+  osc.stop(ctx.currentTime+3);wobble.stop(ctx.currentTime+3);noise.stop(ctx.currentTime+3);
+  setTimeout(()=>ctx.close(),3400);
+}
+document.getElementById('prankEnter')?.addEventListener('click',()=>{
+  const gate=document.getElementById('prankGate');
+  gate.classList.add('jumpscare');
+  document.getElementById('gateTitle').textContent='ААААА!!!';
+  playDogGroan();
+  setTimeout(()=>gate.remove(),3200);
+});
+
+</script>
 <script type="module">
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 const SUPABASE_URL='https://kpmyjnutgrtnplfzanbl.supabase.co';
