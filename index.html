@@ -2,25 +2,26 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Old VK — Моя страница</title>
+<title>Old VK — Социальная сеть</title>
+<meta name="theme-color" content="#4a76a8"><meta name="description" content="Old VK — общайся, находи друзей и создавай свою страницу.">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#e9edf2;color:#2c3e50;font:14px Tahoma,Arial,sans-serif}.bar{background:#4a76a8;color:#fff;height:48px}.barin{max-width:1000px;margin:auto;display:flex;align-items:center;height:100%;gap:18px;padding:0 14px}.brand{font-size:22px;font-weight:bold}.search{background:#355f8b;border:0;border-radius:4px;padding:8px;color:#fff;width:220px}.search::placeholder{color:#d7e3ef}.page{max-width:1000px;margin:auto;background:#fff;min-height:calc(100vh - 48px);padding:18px}.auth-wrap{max-width:430px;margin:35px auto;padding:20px;border:1px solid #dce3ea;border-radius:4px}.auth-wrap h2{font-size:18px;font-weight:normal;margin:0 0 14px}.tabs{display:flex;gap:8px;margin-bottom:14px}.tabs button,.btn{border:0;border-radius:3px;padding:10px;background:#e5ebf1;color:#45688e;cursor:pointer;font:inherit}.tabs button.active,.primary{background:#4a76a8;color:white}.field{display:block;margin:12px 0}.field span{display:block;margin-bottom:5px;color:#526f8b}.field input,.field textarea{width:100%;padding:10px;border:1px solid #cbd6e0;border-radius:3px;font:inherit}.field textarea{min-height:75px;resize:vertical}.auth-actions{display:flex;gap:8px;flex-wrap:wrap}.status{margin-top:12px;color:#526f8b;line-height:1.5;overflow-wrap:anywhere}.hidden{display:none!important}.layout{display:grid;grid-template-columns:170px 1fr;gap:18px}.menu a{display:block;color:#52789e;text-decoration:none;padding:8px 6px;border-radius:3px}.menu a:hover,.menu a.active{background:#edf2f7}.mainhead{font-size:18px;border-bottom:1px solid #e3e8ed;padding:5px 0 13px;margin-bottom:15px}.columns{display:grid;grid-template-columns:230px 1fr;gap:18px}.avatar{width:100%;height:230px;object-fit:cover;background:linear-gradient(145deg,#d8e3ee,#f0f3f7);display:grid;place-items:center;color:#8ba4bc;font-size:80px;border:1px solid #d5dfe8}.btn{display:block;text-align:center;width:100%;margin-top:10px}.panel{border:1px solid #dce3ea;margin-bottom:14px;scroll-margin-top:12px}.panel h2{font-size:15px;font-weight:normal;background:#f0f3f6;color:#526f8b;margin:0;padding:9px}.body{padding:12px;line-height:1.9}.muted{color:#8999a8}.friends{display:flex;gap:18px}.friend{text-align:center;color:#52789e}.friend i{display:block;width:48px;height:48px;border-radius:50%;background:#dce6ef;margin:0 auto 5px}.post{background:#fff;border:1px solid #e1e6eb;padding:12px;margin-bottom:12px}.posthead{color:#52789e;margin-bottom:8px}.edit-link{border:0;background:none;color:#52789e;cursor:pointer;font:inherit}.profile-actions{display:flex;gap:8px;flex-wrap:wrap}.profile-actions .btn{width:auto}.no-results{display:none;padding:14px;color:#8999a8}@media(max-width:650px){.page{padding:10px}.layout{display:block}.menu{display:grid;grid-template-columns:1fr 1fr;margin-bottom:12px}.columns{grid-template-columns:1fr}.profilecol{max-width:320px}.search{width:120px}.barin{gap:10px}}
 </style>
 </head>
 <body>
-<header class="bar"><div class="barin"><div class="brand">Old VK</div><input id="siteSearch" class="search hidden" type="search" placeholder="Поиск по странице" aria-label="Поиск по странице"></div></header>
+<header class="bar"><div class="barin"><div class="brand">Old VK</div><input id="siteSearch" class="search" type="search" placeholder="Поиск по людям" aria-label="Поиск по людям"><span id="guestBadge" style="margin-left:auto;font-size:12px;white-space:nowrap">Гостевой вход</span></div></header>
 <div class="page">
 <div id="appScreen" class="layout">
 <nav class="menu" aria-label="Основное меню">
 <a href="#profile" class="active">Моя Страница</a><a href="#friends">Мои Друзья</a><a href="#photos">Мои Фотографии</a><a href="#messages">Мои Сообщения</a><a href="#groups">Мои Группы</a><a href="#news">Мои Новости</a><a href="#settings">Мои Настройки</a>
 </nav>
 <main>
-<div class="mainhead" id="profile">Моя страница <button id="editToggle" class="edit-link" type="button">редактировать</button><span class="edit-link" style="float:right">Гостевой режим</span></div>
+<div class="mainhead" id="profile">Моя страница <button id="editToggle" class="edit-link" type="button">редактировать</button></div><div id="guestStatus" class="status" role="status">Подключаем гостевой профиль…</div>
 <div class="columns">
 <section class="profilecol">
 <img id="avatar" class="avatar" alt="Аватар пользователя" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='230' height='230'%3E%3Crect width='100%25' height='100%25' fill='%23e5ebf1'/%3E%3Ctext x='50%25' y='55%25' text-anchor='middle' font-size='72' fill='%238ba4bc'%3E%E2%98%BA%3C/text%3E%3C/svg%3E">
 <label class="btn" for="avatarFile">Загрузить аватарку</label><input id="avatarFile" class="hidden" type="file" accept="image/jpeg,image/png,image/webp">
-<div class="panel" id="friends"><h2>Друзья</h2><div class="body muted">Пока друзей нет.</div></div>
+<div class="panel" id="friends"><h2>Гости Old VK</h2><div class="body" id="guestList"><span class="muted">Загружаем список…</span></div></div>
 </section>
 <section>
 <div class="panel"><h2><b id="profileName">Моя страница</b> <span class="muted" style="float:right">онлайн</span></h2>
@@ -37,32 +38,49 @@
 <button id="saveProfile" class="btn primary" type="button">Сохранить изменения</button><div id="profileStatus" class="status" role="status"></div>
 </div></div>
 <div class="panel" id="photos"><h2>Фотографии</h2><div class="body muted">Пока фотографий нет. Аватарку можно загрузить слева.</div></div>
-<div class="panel" id="news"><h2>Стена и новости</h2><div class="body"><div class="post"><div class="posthead" id="wallName">Моя страница</div>Добро пожаловать на мою страницу Old VK!</div></div></div>
-<div class="panel" id="messages"><h2>Мои сообщения</h2><div class="body muted">Личные сообщения пока не подключены.</div></div>
+<div class="panel" id="news"><h2>Стена</h2><div class="body"><div class="post"><div class="posthead" id="wallName">Моя страница</div><div id="wallAbout">Добро пожаловать на Old VK!</div></div></div></div>
+<div class="panel" id="messages"><h2>Мои сообщения</h2><div class="body muted">Личные сообщения появятся в следующем обновлении.</div></div>
 <div class="panel" id="groups"><h2>Мои группы</h2><div class="body muted">Раздел групп пока не подключён.</div></div>
-<div class="panel" id="settings"><h2>Мои настройки</h2><div class="body muted">Вы используете Old VK в гостевом режиме. Данные профиля сохраняются только в этом браузере и не синхронизируются с другими устройствами.</div></div>
+<div class="panel" id="settings"><h2>Мои настройки</h2><div class="body muted">Гостевой профиль сохраняется в Old VK. Для входа используется анонимная сессия без почты и пароля.</div></div>
 <div class="no-results" id="noResults">Ничего не найдено.</div>
 </section>
 </div>
 </main>
 </div>
 </div>
-<script>
-const $ = id => document.getElementById(id);
-const STORAGE_KEY = 'oldvk_guest_profile_v1';
-const defaultProfile = {display_name:'Гость',city:'',birth_date:'',about:'',avatar_url:''};
-function readProfile(){
-  try{return {...defaultProfile,...JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}')}}
-  catch{return {...defaultProfile}}
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+const SUPABASE_URL='https://kpmyjnutgrtnplfzanbl.supabase.co';
+const SUPABASE_KEY='sb_publishable_QXq_NoH3sSdRlY9XCinB_w_c2rK6SHn';
+const supabase=createClient(SUPABASE_URL,SUPABASE_KEY);
+const $=id=>document.getElementById(id);
+let currentUser=null, profile=null, allGuests=[];
+const fallbackAvatar="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Crect width='100%25' height='100%25' fill='%23e5ebf1'/%3E%3Ctext x='50%25' y='58%25' text-anchor='middle' font-size='48' fill='%238ba4bc'%3E%E2%98%BA%3C/text%3E%3C/svg%3E";
+function setStatus(message,error=false){$('guestStatus').textContent=message;$('guestStatus').style.color=error?'#b33':'#526f8b'}
+function escapeHtml(value=''){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function startGuestSession(){
+  const {data:{session},error:sessionError}=await supabase.auth.getSession();
+  if(sessionError)throw sessionError;
+  if(session?.user){currentUser=session.user;return}
+  const {data,error}=await supabase.auth.signInAnonymously();
+  if(error)throw error;
+  currentUser=data.user;
 }
-let profile = readProfile();
-function saveLocalProfile(){
-  try{localStorage.setItem(STORAGE_KEY,JSON.stringify(profile));return true}
-  catch{return false}
+async function loadProfile(){
+  let {data,error}=await supabase.from('profiles').select('id,display_name,city,birth_date,about,avatar_url').eq('id',currentUser.id).maybeSingle();
+  if(error)throw error;
+  if(!data){
+    const {data:created,error:createError}=await supabase.from('profiles').insert({id:currentUser.id,display_name:'Гость'}).select('id,display_name,city,birth_date,about,avatar_url').single();
+    if(createError)throw createError;
+    data=created;
+  }
+  profile=data;
+  renderProfile();
 }
 function renderProfile(){
   $('profileName').textContent=profile.display_name||'Гость';
   $('wallName').textContent=profile.display_name||'Гость';
+  $('wallAbout').textContent=profile.about||'Добро пожаловать на Old VK!';
   $('viewCity').textContent=profile.city||'не указан';
   $('viewBirth').textContent=profile.birth_date||'не указана';
   $('viewAbout').textContent=profile.about||'Информация пока не добавлена.';
@@ -70,59 +88,59 @@ function renderProfile(){
   $('editCity').value=profile.city||'';
   $('editBirth').value=profile.birth_date||'';
   $('editAbout').value=profile.about||'';
-  if(profile.avatar_url)$('avatar').src=profile.avatar_url;
+  $('avatar').src=profile.avatar_url||fallbackAvatar;
+}
+async function loadGuests(){
+  const {data,error}=await supabase.from('profiles').select('id,display_name,city,avatar_url').order('created_at',{ascending:false}).limit(30);
+  if(error)throw error;
+  allGuests=data||[];
+  renderGuests();
+}
+function renderGuests(){
+  const q=$('siteSearch').value.trim().toLocaleLowerCase('ru');
+  const rows=allGuests.filter(g=>(g.display_name||'Гость').toLocaleLowerCase('ru').includes(q)||(g.city||'').toLocaleLowerCase('ru').includes(q));
+  $('guestList').innerHTML=rows.length?rows.map(g=>'<div class="guest-card" style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #edf0f3"><img src="'+escapeHtml(g.avatar_url||fallbackAvatar)+'" alt="" style="width:42px;height:42px;border-radius:50%;object-fit:cover"><div><b>'+escapeHtml(g.display_name||'Гость')+'</b><div class="muted">'+escapeHtml(g.city||'Гость Old VK')+'</div></div>'+(g.id===currentUser.id?'<span style="margin-left:auto;color:#8999a8">это вы</span>':'')+'</div>').join(''):'<span class="muted">Пока здесь никого нет. Вы первый!</span>';
 }
 $('editToggle').addEventListener('click',()=>$('editPanel').classList.toggle('hidden'));
-$('saveProfile').addEventListener('click',()=>{
+$('saveProfile').addEventListener('click',async()=>{
   const display_name=$('editName').value.trim();
   if(!display_name){$('profileStatus').textContent='Укажите имя.';return}
-  profile.display_name=display_name;
-  profile.city=$('editCity').value.trim();
-  profile.birth_date=$('editBirth').value;
-  profile.about=$('editAbout').value.trim();
-  if(!saveLocalProfile()){$('profileStatus').textContent='Не удалось сохранить данные. Возможно, память браузера заполнена.';return}
-  renderProfile();
-  $('profileStatus').textContent='Изменения сохранены на этом устройстве.';
+  $('saveProfile').disabled=true;$('profileStatus').textContent='Сохраняем…';
+  try{
+    const updates={display_name,city:$('editCity').value.trim(),birth_date:$('editBirth').value||null,about:$('editAbout').value.trim()};
+    const {data,error}=await supabase.from('profiles').update(updates).eq('id',currentUser.id).select('id,display_name,city,birth_date,about,avatar_url').single();
+    if(error)throw error;profile=data;renderProfile();await loadGuests();$('profileStatus').textContent='Страница обновлена!';
+  }catch(err){$('profileStatus').textContent='Не удалось сохранить: '+(err.message||'ошибка');}
+  finally{$('saveProfile').disabled=false}
 });
-$('avatarFile').addEventListener('change',e=>{
+$('avatarFile').addEventListener('change',async e=>{
   const file=e.target.files?.[0];if(!file)return;
-  if(!['image/jpeg','image/png','image/webp'].includes(file.type)){
-    $('profileStatus').textContent='Поддерживаются JPG, PNG и WebP.';e.target.value='';return;
-  }
-  const reader=new FileReader();
-  reader.onload=()=>{
-    const img=new Image();
-    img.onload=()=>{
-      const canvas=document.createElement('canvas');
-      const scale=Math.min(1,512/Math.max(img.width,img.height));
-      canvas.width=Math.max(1,Math.round(img.width*scale));
-      canvas.height=Math.max(1,Math.round(img.height*scale));
-      canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);
-      profile.avatar_url=canvas.toDataURL('image/jpeg',0.78);
-      if(!saveLocalProfile()){$('profileStatus').textContent='Не удалось сохранить аватарку: память браузера заполнена.';return}
-      $('avatar').src=profile.avatar_url;
-      $('profileStatus').textContent='Аватарка сохранена на этом устройстве.';
-    };
-    img.onerror=()=>$('profileStatus').textContent='Не удалось открыть изображение.';
-    img.src=reader.result;
-  };
-  reader.onerror=()=>$('profileStatus').textContent='Не удалось прочитать файл.';
-  reader.readAsDataURL(file);
-  e.target.value='';
+  if(file.size>5*1024*1024){$('profileStatus').textContent='Максимальный размер фото — 5 МБ.';e.target.value='';return}
+  if(!['image/jpeg','image/png','image/webp'].includes(file.type)){$('profileStatus').textContent='Поддерживаются JPG, PNG и WebP.';e.target.value='';return}
+  $('profileStatus').textContent='Загружаем фотографию…';
+  try{
+    const ext=file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg';
+    const path=currentUser.id+'/'+Date.now()+'.'+ext;
+    const {error:uploadError}=await supabase.storage.from('avatars').upload(path,file,{contentType:file.type,upsert:true});
+    if(uploadError)throw uploadError;
+    const {data}=supabase.storage.from('avatars').getPublicUrl(path);
+    const {data:updated,error}=await supabase.from('profiles').update({avatar_url:data.publicUrl}).eq('id',currentUser.id).select('id,display_name,city,birth_date,about,avatar_url').single();
+    if(error)throw error;profile=updated;renderProfile();await loadGuests();$('profileStatus').textContent='Аватарка обновлена!';
+  }catch(err){$('profileStatus').textContent='Ошибка загрузки: '+(err.message||'не удалось загрузить фото');}
+  finally{e.target.value=''}
 });
-$('siteSearch').addEventListener('input',function(){
-  const q=this.value.trim().toLocaleLowerCase('ru');let shown=0;
-  document.querySelectorAll('#appScreen .panel').forEach(p=>{
-    const match=!q||p.innerText.toLocaleLowerCase('ru').includes(q);
-    p.style.display=match?'':'none';if(match)shown++;
-  });
-  $('noResults').style.display=shown?'none':'block';
-});
-document.querySelectorAll('.menu a').forEach(a=>a.addEventListener('click',function(){
-  document.querySelectorAll('.menu a').forEach(x=>x.classList.remove('active'));
-  this.classList.add('active');
-}));
-renderProfile();
+$('siteSearch').addEventListener('input',renderGuests);
+document.querySelectorAll('.menu a').forEach(a=>a.addEventListener('click',function(){document.querySelectorAll('.menu a').forEach(x=>x.classList.remove('active'));this.classList.add('active')}));
+try{
+  await startGuestSession();
+  await loadProfile();
+  await loadGuests();
+  setStatus('Вы вошли как гость. Ваша страница доступна другим посетителям Old VK.');
+}catch(err){
+  setStatus('Не удалось открыть гостевой профиль: '+(err.message||'ошибка подключения')+'. Нужно включить анонимный вход в настройках Supabase.',true);
+  $('guestList').textContent='Список гостей пока недоступен.';
+}
+supabase.auth.onAuthStateChange((_event,session)=>{if(session?.user)currentUser=session.user});
 </script>
 </body>
 </html>
