@@ -75,7 +75,7 @@ $('authForm').addEventListener('submit',async e=>{
  $('authSubmit').disabled=true;status('authStatus',mode==='login'?'Выполняется вход…':'Создаём аккаунт…');
  try{
   if(mode==='signup'){
-   const {data,error}=await supabase.auth.signUp({email,password,options:{data:{display_name:name}}});if(error)throw error;
+   const {data,error}=await supabase.auth.signUp({email,password,options:{data:{display_name:name},emailRedirectTo:'https://vladkakrovatka.github.io/old-vk/'}});if(error)throw error;
    if(data.session){await showApp(data.user)}else{status('authStatus','Аккаунт создан! Проверьте почту и подтвердите адрес, затем вернитесь сюда и войдите.')}
   }else{const {data,error}=await supabase.auth.signInWithPassword({email,password});if(error)throw error;await showApp(data.user)}
  }catch(err){status('authStatus',err.message||'Не удалось выполнить действие.',true)}
