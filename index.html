@@ -52,37 +52,7 @@
 </main>
 </div>
 </div>
-<script>
 
-function playDogGroan(){
-  const Ctx=window.AudioContext||window.webkitAudioContext;
-  if(!Ctx)return;
-  const ctx=new Ctx();
-  const master=ctx.createGain();master.gain.value=.0001;master.connect(ctx.destination);
-  master.gain.setTargetAtTime(.32,ctx.currentTime,.04);
-  const osc=ctx.createOscillator(), wobble=ctx.createOscillator(), wobbleGain=ctx.createGain();
-  osc.type='sawtooth';osc.frequency.setValueAtTime(92,ctx.currentTime);osc.frequency.exponentialRampToValueAtTime(38,ctx.currentTime+2.6);
-  wobble.type='sine';wobble.frequency.value=5.2;wobbleGain.gain.value=13;wobble.connect(wobbleGain);wobbleGain.connect(osc.frequency);
-  const filter=ctx.createBiquadFilter();filter.type='lowpass';filter.frequency.value=420;
-  osc.connect(filter);filter.connect(master);osc.start();wobble.start();
-  const noiseBuffer=ctx.createBuffer(1,ctx.sampleRate*2.7,ctx.sampleRate), data=noiseBuffer.getChannelData(0);
-  for(let i=0;i<data.length;i++)data[i]=(Math.random()*2-1)*.22;
-  const noise=ctx.createBufferSource(),ng=ctx.createGain(),nf=ctx.createBiquadFilter();
-  noise.buffer=noiseBuffer;nf.type='bandpass';nf.frequency.value=190;nf.Q.value=.7;ng.gain.value=.45;
-  noise.connect(nf);nf.connect(ng);ng.connect(master);noise.start();
-  master.gain.setTargetAtTime(.0001,ctx.currentTime+2.4,.22);
-  osc.stop(ctx.currentTime+3);wobble.stop(ctx.currentTime+3);noise.stop(ctx.currentTime+3);
-  setTimeout(()=>ctx.close(),3400);
-}
-document.getElementById('prankEnter')?.addEventListener('click',()=>{
-  const gate=document.getElementById('prankGate');
-  gate.classList.add('jumpscare');
-  document.getElementById('gateTitle').textContent='ААААА!!!';
-  playDogGroan();
-  setTimeout(()=>gate.remove(),3200);
-});
-
-</script>
 <script type="module">
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 const SUPABASE_URL='https://kpmyjnutgrtnplfzanbl.supabase.co';
