@@ -10,23 +10,12 @@
 <body>
 <header class="bar"><div class="barin"><div class="brand">Old VK</div><input id="siteSearch" class="search hidden" type="search" placeholder="Поиск по странице" aria-label="Поиск по странице"></div></header>
 <div class="page">
-<section id="authScreen" class="auth-wrap">
-<h2>Добро пожаловать в Old VK</h2>
-<div class="tabs"><button id="loginTab" class="active" type="button">Войти</button><button id="signupTab" type="button">Регистрация</button></div>
-<form id="authForm">
-<label class="field"><span>Электронная почта</span><input id="email" type="email" autocomplete="email" required></label>
-<label class="field"><span>Пароль</span><input id="password" type="password" minlength="6" autocomplete="current-password" required></label>
-<label id="nameField" class="field hidden"><span>Как вас зовут?</span><input id="displayName" type="text" maxlength="60" autocomplete="name"></label>
-<div class="auth-actions"><button id="authSubmit" class="btn primary" type="submit">Войти</button></div>
-</form>
-<div id="authStatus" class="status" role="status"></div>
-</section>
-<div id="appScreen" class="layout hidden">
+<div id="appScreen" class="layout">
 <nav class="menu" aria-label="Основное меню">
 <a href="#profile" class="active">Моя Страница</a><a href="#friends">Мои Друзья</a><a href="#photos">Мои Фотографии</a><a href="#messages">Мои Сообщения</a><a href="#groups">Мои Группы</a><a href="#news">Мои Новости</a><a href="#settings">Мои Настройки</a>
 </nav>
 <main>
-<div class="mainhead" id="profile">Моя страница <button id="editToggle" class="edit-link" type="button">редактировать</button><button id="logout" class="edit-link" style="float:right" type="button">Выйти</button></div>
+<div class="mainhead" id="profile">Моя страница <button id="editToggle" class="edit-link" type="button">редактировать</button><span class="edit-link" style="float:right">Гостевой режим</span></div>
 <div class="columns">
 <section class="profilecol">
 <img id="avatar" class="avatar" alt="Аватар пользователя" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='230' height='230'%3E%3Crect width='100%25' height='100%25' fill='%23e5ebf1'/%3E%3Ctext x='50%25' y='55%25' text-anchor='middle' font-size='72' fill='%238ba4bc'%3E%E2%98%BA%3C/text%3E%3C/svg%3E">
@@ -51,74 +40,89 @@
 <div class="panel" id="news"><h2>Стена и новости</h2><div class="body"><div class="post"><div class="posthead" id="wallName">Моя страница</div>Добро пожаловать на мою страницу Old VK!</div></div></div>
 <div class="panel" id="messages"><h2>Мои сообщения</h2><div class="body muted">Личные сообщения пока не подключены.</div></div>
 <div class="panel" id="groups"><h2>Мои группы</h2><div class="body muted">Раздел групп пока не подключён.</div></div>
-<div class="panel" id="settings"><h2>Мои настройки</h2><div class="body muted">Здесь будут настройки аккаунта.</div></div>
+<div class="panel" id="settings"><h2>Мои настройки</h2><div class="body muted">Вы используете Old VK в гостевом режиме. Данные профиля сохраняются только в этом браузере и не синхронизируются с другими устройствами.</div></div>
 <div class="no-results" id="noResults">Ничего не найдено.</div>
 </section>
 </div>
 </main>
 </div>
 </div>
-<script type="module">
-import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
-const SUPABASE_URL = 'https://kpmyjnutgrtnplfzanbl.supabase.co';
-const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_QXq_NoH3sSdRlY9XCinB_w_c2rK6SHn';
-const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+<script>
 const $ = id => document.getElementById(id);
-let mode = 'login';
-let currentUser = null;
-function status(id, message, error=false){$(id).textContent=message;$(id).style.color=error?'#b33':'#526f8b'}
-function setMode(next){mode=next;$('loginTab').classList.toggle('active',mode==='login');$('signupTab').classList.toggle('active',mode==='signup');$('nameField').classList.toggle('hidden',mode!=='signup');$('authSubmit').textContent=mode==='login'?'Войти':'Создать аккаунт';$('password').autocomplete=mode==='login'?'current-password':'new-password';status('authStatus','')}
-$('loginTab').addEventListener('click',()=>setMode('login'));
-$('signupTab').addEventListener('click',()=>setMode('signup'));
-$('authForm').addEventListener('submit',async e=>{
- e.preventDefault();const email=$('email').value.trim();const password=$('password').value;const name=$('displayName').value.trim();
- $('authSubmit').disabled=true;status('authStatus',mode==='login'?'Выполняется вход…':'Создаём аккаунт…');
- try{
-  if(mode==='signup'){
-   const {data,error}=await supabase.auth.signUp({email,password,options:{data:{display_name:name},emailRedirectTo:'https://vladkakrovatka.github.io/old-vk/'}});if(error)throw error;
-   if(data.session){await showApp(data.user)}else{status('authStatus','Аккаунт создан! Проверьте почту и подтвердите адрес, затем вернитесь сюда и войдите.')}
-  }else{const {data,error}=await supabase.auth.signInWithPassword({email,password});if(error)throw error;await showApp(data.user)}
- }catch(err){status('authStatus',err.message||'Не удалось выполнить действие.',true)}
- finally{$('authSubmit').disabled=false}
-});
-async function showApp(user){
- currentUser=user;$('authScreen').classList.add('hidden');$('appScreen').classList.remove('hidden');$('siteSearch').classList.remove('hidden');
- await loadProfile();
+const STORAGE_KEY = 'oldvk_guest_profile_v1';
+const defaultProfile = {display_name:'Гость',city:'',birth_date:'',about:'',avatar_url:''};
+function readProfile(){
+  try{return {...defaultProfile,...JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}')}}
+  catch{return {...defaultProfile}}
 }
-async function loadProfile(){
- const {data,error}=await supabase.from('profiles').select('display_name,city,birth_date,about,avatar_url').eq('id',currentUser.id).single();
- if(error){status('profileStatus','Не удалось загрузить профиль: '+error.message,true);return}
- $('profileName').textContent=data.display_name||currentUser.email;$('wallName').textContent=data.display_name||currentUser.email;
- $('viewCity').textContent=data.city||'не указан';$('viewBirth').textContent=data.birth_date||'не указана';$('viewAbout').textContent=data.about||'Информация пока не добавлена.';
- $('editName').value=data.display_name||'';$('editCity').value=data.city||'';$('editBirth').value=data.birth_date||'';$('editAbout').value=data.about||'';
- if(data.avatar_url)$('avatar').src=data.avatar_url;
+let profile = readProfile();
+function saveLocalProfile(){
+  try{localStorage.setItem(STORAGE_KEY,JSON.stringify(profile));return true}
+  catch{return false}
+}
+function renderProfile(){
+  $('profileName').textContent=profile.display_name||'Гость';
+  $('wallName').textContent=profile.display_name||'Гость';
+  $('viewCity').textContent=profile.city||'не указан';
+  $('viewBirth').textContent=profile.birth_date||'не указана';
+  $('viewAbout').textContent=profile.about||'Информация пока не добавлена.';
+  $('editName').value=profile.display_name||'';
+  $('editCity').value=profile.city||'';
+  $('editBirth').value=profile.birth_date||'';
+  $('editAbout').value=profile.about||'';
+  if(profile.avatar_url)$('avatar').src=profile.avatar_url;
 }
 $('editToggle').addEventListener('click',()=>$('editPanel').classList.toggle('hidden'));
-$('saveProfile').addEventListener('click',async()=>{
- const display_name=$('editName').value.trim();if(!display_name){status('profileStatus','Укажите имя.',true);return}
- $('saveProfile').disabled=true;status('profileStatus','Сохраняем…');
- try{const {error}=await supabase.from('profiles').update({display_name,city:$('editCity').value.trim(),birth_date:$('editBirth').value||null,about:$('editAbout').value.trim()}).eq('id',currentUser.id);if(error)throw error;await loadProfile();status('profileStatus','Изменения сохранены.')}
- catch(err){status('profileStatus',err.message||'Ошибка сохранения.',true)}finally{$('saveProfile').disabled=false}
+$('saveProfile').addEventListener('click',()=>{
+  const display_name=$('editName').value.trim();
+  if(!display_name){$('profileStatus').textContent='Укажите имя.';return}
+  profile.display_name=display_name;
+  profile.city=$('editCity').value.trim();
+  profile.birth_date=$('editBirth').value;
+  profile.about=$('editAbout').value.trim();
+  if(!saveLocalProfile()){$('profileStatus').textContent='Не удалось сохранить данные. Возможно, память браузера заполнена.';return}
+  renderProfile();
+  $('profileStatus').textContent='Изменения сохранены на этом устройстве.';
 });
-$('avatarFile').addEventListener('change',async e=>{
- const file=e.target.files?.[0];if(!file)return;
- if(file.size>5*1024*1024){status('profileStatus','Файл больше 5 МБ. Выберите изображение поменьше.',true);e.target.value='';return}
- if(!['image/jpeg','image/png','image/webp'].includes(file.type)){status('profileStatus','Поддерживаются JPG, PNG и WebP.',true);e.target.value='';return}
- status('profileStatus','Загружаем аватарку…');
- try{
-  const ext=file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg';const path=currentUser.id+'/'+Date.now()+'.'+ext;
-  const {error:uploadError}=await supabase.storage.from('avatars').upload(path,file,{contentType:file.type,upsert:false});if(uploadError)throw uploadError;
-  const {data}=supabase.storage.from('avatars').getPublicUrl(path);
-  const {error:updateError}=await supabase.from('profiles').update({avatar_url:data.publicUrl}).eq('id',currentUser.id);if(updateError)throw updateError;
-  $('avatar').src=data.publicUrl;status('profileStatus','Аватарка обновлена!');
- }catch(err){status('profileStatus',err.message||'Не удалось загрузить аватарку.',true)}
- finally{e.target.value=''}
+$('avatarFile').addEventListener('change',e=>{
+  const file=e.target.files?.[0];if(!file)return;
+  if(!['image/jpeg','image/png','image/webp'].includes(file.type)){
+    $('profileStatus').textContent='Поддерживаются JPG, PNG и WebP.';e.target.value='';return;
+  }
+  const reader=new FileReader();
+  reader.onload=()=>{
+    const img=new Image();
+    img.onload=()=>{
+      const canvas=document.createElement('canvas');
+      const scale=Math.min(1,512/Math.max(img.width,img.height));
+      canvas.width=Math.max(1,Math.round(img.width*scale));
+      canvas.height=Math.max(1,Math.round(img.height*scale));
+      canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);
+      profile.avatar_url=canvas.toDataURL('image/jpeg',0.78);
+      if(!saveLocalProfile()){$('profileStatus').textContent='Не удалось сохранить аватарку: память браузера заполнена.';return}
+      $('avatar').src=profile.avatar_url;
+      $('profileStatus').textContent='Аватарка сохранена на этом устройстве.';
+    };
+    img.onerror=()=>$('profileStatus').textContent='Не удалось открыть изображение.';
+    img.src=reader.result;
+  };
+  reader.onerror=()=>$('profileStatus').textContent='Не удалось прочитать файл.';
+  reader.readAsDataURL(file);
+  e.target.value='';
 });
-$('logout').addEventListener('click',async()=>{const {error}=await supabase.auth.signOut();if(error){alert(error.message);return}location.reload()});
-$('siteSearch').addEventListener('input',function(){const q=this.value.trim().toLocaleLowerCase('ru');let shown=0;document.querySelectorAll('#appScreen .panel').forEach(p=>{const match=!q||p.innerText.toLocaleLowerCase('ru').includes(q);p.style.display=match?'':'none';if(match)shown++});$('noResults').style.display=shown?'none':'block'});
-document.querySelectorAll('.menu a').forEach(a=>a.addEventListener('click',function(){document.querySelectorAll('.menu a').forEach(x=>x.classList.remove('active'));this.classList.add('active')}));
-const {data:{session}}=await supabase.auth.getSession();if(session?.user)await showApp(session.user);
-supabase.auth.onAuthStateChange((_event,session)=>{if(!session){currentUser=null;$('appScreen').classList.add('hidden');$('authScreen').classList.remove('hidden');$('siteSearch').classList.add('hidden')}});
+$('siteSearch').addEventListener('input',function(){
+  const q=this.value.trim().toLocaleLowerCase('ru');let shown=0;
+  document.querySelectorAll('#appScreen .panel').forEach(p=>{
+    const match=!q||p.innerText.toLocaleLowerCase('ru').includes(q);
+    p.style.display=match?'':'none';if(match)shown++;
+  });
+  $('noResults').style.display=shown?'none':'block';
+});
+document.querySelectorAll('.menu a').forEach(a=>a.addEventListener('click',function(){
+  document.querySelectorAll('.menu a').forEach(x=>x.classList.remove('active'));
+  this.classList.add('active');
+}));
+renderProfile();
 </script>
 </body>
 </html>
